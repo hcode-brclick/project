@@ -1,4 +1,4 @@
-FROM node:22.23.4 AS build
+FROM node:22.23.5 AS build
 
 WORKDIR /usr/src/app
 
@@ -18,7 +18,7 @@ RUN npm prune --omit=dev --legacy-peer-deps
 
 # Runtime slim: a imagem node:22 completa traz imagemagick, libs -dev, perl,
 # python etc. que o site não usa (images.unoptimized, sem sharp em runtime)
-FROM node:22.23.4-bookworm-slim AS run
+FROM node:22.23.5-bookworm-slim AS run
 
 # Aplica as correções de segurança do Debian publicadas depois da imagem base
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
